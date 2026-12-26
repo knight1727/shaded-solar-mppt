@@ -1,0 +1,9 @@
+{
+  "name": "shaded-solar-mppt",
+  "version": "1.0.0",
+  "description": "Maximum power tracking for a partly shaded solar string, including converter losses",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node scripts/serve.js", "test": "node --test", "experiments": "node scripts/experiments.js" }
+}

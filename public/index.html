@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaded solar tracking</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/public/style.css">
+</head><body>
+<header><h1>Shaded solar tracking</h1><p>Ten 330 W modules in series</p></header>
+<main>
+  <section class="panel"><h2>Solar string</h2><p class="hint">Select a module to shade it.</p><div id="mods" role="group" aria-label="Modules"></div></section>
+  <section class="result"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <section class="plot"><h2>Power against voltage</h2><div id="curve"></div></section>
+  <section class="set"><h2>Settings</h2>
+    <label for="sun"><span>Sun on shaded modules</span><output id="sunOut"></output></label><input id="sun" type="range" min="10" max="90" step="5" value="30">
+    <fieldset id="kinds"><legend>Tracking method</legend></fieldset>
+    <button id="run" type="button">Start again</button></section>
+</main>
+<script type="module" src="/public/app.js"></script>
+</body></html>

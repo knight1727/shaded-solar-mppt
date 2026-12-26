@@ -1,0 +1,19 @@
+:root { --ink: #1f2147; --soft: #5a5d7d; --line: #cfd1e2; --page: #f0f0f6; --panel: #fff; --main: #35389a; --sun: #ffc531; --good: #1a7a43; --bad: #b3261e; --focus: #0b57d0;
+  font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
+* { box-sizing: border-box; } body, h1, h2, p, fieldset { margin: 0; padding: 0; border: 0; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; padding: 14px 24px; background: var(--ink); color: #fff; } h1 { font-size: 1.25rem; } h2 { font-size: 1.0625rem; }
+main { display: grid; grid-template: "panel panel" auto "plot result" auto "plot set" 1fr / minmax(0, 1fr) 320px; gap: 16px; padding: 16px 24px 24px; max-width: 1300px; margin: auto; align-items: start; }
+section { background: var(--panel); border-radius: 8px; padding: 18px 20px; } .panel { grid-area: panel; } .result { grid-area: result; } .plot { grid-area: plot; } .set { grid-area: set; }
+.hint { color: var(--soft); font-size: .9375rem; }
+#mods { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+#mods button { min-height: 104px; border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; font: inherit; font-weight: 600; color: var(--ink);
+  background: linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 100% 25%, linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 33.4% 100%, var(--sun); }
+#mods span { background: #fff; border-radius: 3px; padding: 2px 6px; } #mods [aria-pressed=true] { background-color: #8d90ad; }
+#verdict { font-size: 1.625rem; font-weight: 600; line-height: 1.25; } #verdict.good { color: var(--good); } #verdict.bad { color: var(--bad); } #sub { margin-top: 6px; }
+label { display: flex; justify-content: space-between; margin-top: 10px; } output { font-weight: 600; font-variant-numeric: tabular-nums; } input[type=range] { width: 100%; min-height: 36px; margin: 0; accent-color: var(--main); }
+legend { padding: 8px 0 2px; } fieldset label { justify-content: flex-start; align-items: center; gap: 10px; margin: 0; min-height: 38px; cursor: pointer; } input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: var(--main); }
+#run { width: 100%; min-height: 42px; margin-top: 12px; font: inherit; color: #fff; background: var(--main); border: 0; border-radius: 6px; cursor: pointer; } #run:hover { background: #272a78; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#curve svg { display: block; width: 100%; overflow: visible; } svg text { font-size: 13px; fill: var(--soft); } .grid { stroke: #e3e4ee; } .line { fill: none; stroke: var(--main); stroke-width: 2.5; stroke-linejoin: round; }
+.seen { fill: var(--main); opacity: .3; } .now { fill: var(--sun); stroke: var(--ink); stroke-width: 2.5; } .best { stroke: var(--good); stroke-dasharray: 5 4; } text.bestT { fill: var(--good); font-weight: 600; }
+@media (max-width: 860px) { main { grid-template: "panel" "result" "plot" "set" / minmax(0, 1fr); padding: 8px; gap: 8px; } header { padding: 12px 16px; } section { padding: 16px; } #mods { grid-template-columns: repeat(5, minmax(0, 1fr)); } #mods button { min-height: 72px; } #verdict { font-size: 1.375rem; } }
